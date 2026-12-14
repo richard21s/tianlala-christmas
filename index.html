@@ -36,7 +36,16 @@
   #bar #bTheme{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
   #bar #bTheme.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
   button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-  #legend{left:14px;top:14px;max-height:calc(100vh - 100px);overflow:auto;padding:10px 12px;font-size:12.5px;width:240px;display:none}
+  #themeHint{left:14px;top:14px;padding:9px 13px 10px;max-width:250px;border-top:5px solid var(--yellow);font-size:13px;line-height:1.4}
+  #themeHint h3{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8a6400}
+  #themeHint p{margin:0}
+  #themeHint button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;border:0;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--red);color:#fff}
+  #themeHint button.on{background:var(--yellow);color:var(--ink)}
+  #themeHint small{display:block;margin-top:7px;opacity:.7;font-size:12px}
+  @keyframes thPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,181,0,.0)}50%{box-shadow:0 0 0 6px rgba(247,181,0,.55)}}
+  #bar #bTheme.hint{animation:thPulse 1.2s ease-in-out 4}
+  @media (max-width:640px){ #themeHint{left:10px;top:10px;max-width:calc(100vw - 20px);padding:8px 11px 9px;font-size:12px} #themeHint small{display:none} #themeHint button{font-size:12.5px;padding:5px 10px} }
+  #legend{left:14px;top:96px;max-height:calc(100vh - 100px);overflow:auto;padding:10px 12px;font-size:12.5px;width:240px;display:none}
   #legend div{display:flex;align-items:center;gap:8px;margin:3px 0}
   #legend i{width:14px;height:14px;border-radius:4px;flex:none}
   .lbl{position:fixed;pointer-events:none;transform:translate(-50%,-100%);background:rgba(30,30,30,.86);color:#fff;font-size:12px;padding:3px 8px;border-radius:7px;white-space:nowrap}
@@ -68,6 +77,7 @@
   </div>
 </div>
 
+<div id="themeHint" class="card"><h3>2 Tema: Natal &amp; Umum</h3><p>Untuk ganti tema, tekan tombol <b>Tema</b> di menu bawah.</p></div>
 <div id="views" class="card"><h3>Sudut Pandang</h3></div>
 
 <div id="info" class="card"><h3>Keterangan</h3><div class="name"></div><div class="desc"></div><div class="mat"></div></div>
@@ -1818,6 +1828,9 @@ function makeBear(s, santa=true){ const g=new THREE.Group();
     const tail=box(0.08*s,0.3*s,0.03*s,std(0xffffff,{map:candyTex}),-0.1*s,0.5*s,0.25*s,g); tail.rotation.z=0.15; xm(tail); }
   return g; }
 }
+</script>
+<script>
+(function(){ const b=document.getElementById('bTheme'); if(b) b.classList.add('hint'); })();
 </script>
 </body>
 </html>
